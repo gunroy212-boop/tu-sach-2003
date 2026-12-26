@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Góc Sách Nhỏ – Review sách</title>
+<meta name="description" content="Tủ sách review: tìm sách, đọc giới thiệu, xem và nghe review.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9'><text y='8' font-size='8'>📚</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@700&family=Be+Vietnam+Pro:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#fbf4e6;--card:#fffaf0;--ink:#2d2622;--mut:#6f645b;--line:#e5d7bd;--sage:#4d7d5b;--plum:#8e5a8a;--lamp:#e3a948;--wood:#9a6a45}
+@media(prefers-color-scheme:dark){:root{--bg:#1f1a17;--card:#2d2622;--ink:#f8efdf;--mut:#c3b5a2;--line:#51453b;--plum:#d5a0d0}}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:Mali,cursive;line-height:1.2;margin:0 0 10px}h1{font-size:clamp(36px,6vw,62px)}h2{font-size:clamp(27px,4vw,38px)}
+a{color:inherit}.w{max-width:1120px;margin:auto;padding:0 18px}section{padding:52px 0}.mut{color:var(--mut)}
+button,input,select,textarea{font:inherit;color:inherit}
+.b,input,select,textarea{border:2px solid var(--ink);background:var(--card);border-radius:14px;padding:9px 16px}
+.b{display:inline-block;cursor:pointer;font-weight:700;text-decoration:none;box-shadow:3px 3px 0 var(--ink);transition:transform .15s}
+.b:hover{transform:translateY(-2px)}.b:active{transform:translateY(2px)}
+.b.p,[aria-pressed=true]{background:var(--sage)!important;color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+#promo{background:#a94632;color:#fff;display:flex;justify-content:center;gap:12px;padding:6px 12px;font-size:14px}#promo button{background:none;border:0;color:#fff;cursor:pointer}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav .w{display:flex;align-items:center;justify-content:space-between;min-height:62px;flex-wrap:wrap}
+.logo{font-size:21px;margin:0;text-decoration:none}#menu{display:flex;gap:18px}#menu a{text-decoration:none;padding:6px 0}#burger{display:none}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}.hero svg{width:100%;border-radius:28px}
+.stats{display:flex;gap:28px}.stats b{display:block;font:700 32px Mali;color:var(--sage)}
+.float{animation:f 4s ease-in-out infinite}@keyframes f{50%{transform:translateY(-7px)}}
+#xem{background:#2d2622;color:#fbf4e6;--card:#43382f;--ink:#fbf4e6;--mut:#d6c8b4}
+.player{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:28px}
+#screen{aspect-ratio:9/16;background:#000;border-radius:18px;overflow:hidden;border:3px solid var(--lamp);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;text-align:center;padding:12px;color:#fff}
+#screen iframe{width:100%;height:100%;border:0}#screen .cv{width:55%}
+#list{list-style:none;padding:0;max-height:430px;overflow:auto}#list button{width:100%;text-align:left;padding:10px;background:var(--card);border:0;border-bottom:1px solid #6f645b;cursor:pointer}
+#q{flex:1 1 240px}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:30px 22px}
+.book{background:none;border:0;padding:0;text-align:left;cursor:pointer;animation:in .4s both}@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.cv{display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:2/3;padding:14px;border-radius:4px 10px 10px 4px;background:var(--c);color:#fff;box-shadow:inset 7px 0 6px -3px #0005,0 10px 0 -2px var(--wood);transition:transform .2s;text-align:left;object-fit:cover;width:100%}
+.cv b{font:700 20px/1.3 Mali}.book:hover .cv{transform:translateY(-8px) rotate(-1deg)}.book>b{display:block;margin-top:16px;line-height:1.3}
+.spines{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 5px}
+.sp{writing-mode:vertical-rl;width:52px;height:235px;border:0;border-bottom:9px solid var(--wood);background:var(--c);color:#fff;border-radius:5px 5px 0 0;font:700 14px Mali;cursor:pointer;transition:transform .2s}.sp:hover{transform:translateY(-10px)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:20px;text-align:left}
+form{display:grid;gap:10px;max-width:520px}
+dialog{width:min(720px,94vw);max-height:90vh;border:2px solid var(--ink);border-radius:24px;background:var(--card);color:var(--ink);padding:24px}dialog[open]{animation:in .25s}dialog::backdrop{background:#0009}
+.md{display:grid;grid-template-columns:200px 1fr;gap:24px}.x{float:right}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#2d2622;color:#fff;padding:10px 18px;border-radius:30px;max-width:90vw;z-index:9}
+#top{position:fixed;right:14px;bottom:14px;z-index:4}
+footer{border-top:2px solid var(--line);padding:28px 0 80px}
+@media(max-width:760px){#burger{display:block}#menu{display:none;width:100%;flex-direction:column;gap:4px;padding-bottom:12px}#menu.on{display:flex}.hero,.player,.md{grid-template-columns:1fr}.shelf{grid-template-columns:1fr 1fr}#screen{width:min(100%,300px);margin:auto}.md .cv{max-width:180px;margin:auto}section{padding:36px 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<div id="promo"><a href="#khoa-hoc">Mới: khóa học đọc sâu, ghi nhớ lâu →</a><button id="closePromo" aria-label="Đóng thông báo">✕</button></div>
+<nav><div class="w"><a class="logo" href="#home">📚 <span class="site">Góc Sách Nhỏ</span></a><button class="b" id="burger" aria-label="Mở menu" aria-expanded="false">☰</button>
+<div id="menu"><a href="#xem">Xem review</a><a href="#tu-sach">Tủ sách</a><a href="#lich">Sắp ra mắt</a><a href="#yeu-cau">Yêu cầu sách</a><a href="#hop-tac">Hợp tác</a><a href="#ung-ho">❤ Ủng hộ</a><a href="#lien-he">Liên hệ</a></div></div></nav>
+
+<main id="home">
+<header class="w"><section class="hero"><div><h1>Một góc yên để chọn cuốn sách tiếp theo</h1><p class="mut">Tìm một cuốn, đọc vài dòng giới thiệu, rồi xem hoặc nghe review.</p>
+<div class="row"><a class="b p" href="#xem">▶ Xem review</a><a class="b" href="#tu-sach">Vào tủ sách</a><button class="b" id="rand">Hôm nay đọc gì?</button></div><div class="stats" id="stats"></div></div>
+<svg viewBox="0 0 400 300" role="img" aria-label="Kệ sách bên cửa sổ hoàng hôn"><rect width="400" height="300" fill="#f1dfbd"/><rect x="215" y="28" width="155" height="150" rx="10" fill="#8e79ad" stroke="#9a6a45" stroke-width="10"/><circle cx="320" cy="75" r="20" fill="#fff0c4"/><path d="M220 150q40-45 80-8t65-15v46H220z" fill="#e79c7b"/><path d="M292 33v140M220 103h145" stroke="#9a6a45" stroke-width="6"/><rect y="238" width="400" height="62" fill="#c99b70"/><g fill="#4d7d5b"><rect x="30" y="55" width="22" height="70"/><rect x="112" y="65" width="28" height="60"/><rect x="65" y="155" width="25" height="70"/></g><g fill="#c96f5a"><rect x="55" y="70" width="25" height="55"/><rect x="95" y="145" width="20" height="80"/></g><g fill="#e3a948"><rect x="83" y="50" width="26" height="75"/><rect x="30" y="165" width="32" height="60"/></g><path d="M20 126h160M20 228h160" stroke="#9a6a45" stroke-width="9"/><g class="float"><path d="M190 215q35-18 65 8 30-26 65-8v42q-35-15-65 8-30-23-65-8z" fill="#fffaf0" stroke="#2d2622" stroke-width="4"/><path d="M255 223v42" stroke="#2d2622" stroke-width="3"/></g></svg></section></header>
+
+<section id="xem"><div class="w"><h2>Xem review</h2><p class="mut">Video và âm thanh hiện là bản mẫu để bạn thử trình phát.</p>
+<div class="row"><button class="b" id="mv" aria-pressed="true">▶ Xem video</button><button class="b" id="ma" aria-pressed="false">🎧 Chỉ nghe</button><button class="b" id="prem">⭐ Premium</button></div>
+<div class="player"><div><div id="screen"></div><audio id="au" controls hidden style="width:100%"></audio></div><div><h3 id="now"></h3>
+<div class="row"><button class="b" id="prev">⏮ Trước</button><button class="b" id="next">Tiếp ⏭</button><button class="b" id="shuf" aria-pressed="false">🔀 Trộn</button><button class="b" id="auto" aria-pressed="true">Tự chuyển</button><button class="b" id="buy">Mua sách</button></div>
+<select id="pl" aria-label="Danh sách theo thể loại"></select><ol id="list"></ol></div></div></div></section>
+
+<section id="tu-sach" class="w"><h2>Tủ sách</h2><div class="row"><input id="q" type="search" placeholder="Tìm tên sách, tác giả (không cần dấu)" aria-label="Tìm sách"><select id="fs" aria-label="Trạng thái"><option value="">Mọi trạng thái</option><option value="co">Đã có review</option><option value="sap">Sắp lên sóng</option><option value="cho">Sắp có</option></select><select id="sort" aria-label="Sắp xếp"><option value="new">Mới nhất</option><option value="az">Tên A–Z</option><option value="sao">Điểm cao nhất</option></select><button class="b" id="view">Kệ gáy sách</button></div><div class="row" id="chips"></div><p class="mut" id="count" aria-live="polite"></p><div id="shelf"></div></section>
+
+<section id="lich" class="w"><h2>Sắp ra mắt</h2><div class="cards" id="soon"></div></section>
+<section id="yeu-cau" class="w"><h2>Bạn muốn review cuốn nào?</h2><p class="mut">Điền tên sách, ứng dụng thư sẽ mở sẵn nội dung để bạn gửi.</p><form id="req"><input name="book" required placeholder="Tên sách" aria-label="Tên sách"><input name="who" placeholder="Tên bạn" aria-label="Tên bạn"><textarea name="note" placeholder="Lời nhắn" aria-label="Lời nhắn"></textarea><button class="b p">Gửi yêu cầu</button></form></section>
+<section id="ung-ho" class="w"><div class="card"><h2>Mời mình một ly cà phê ☕</h2><p>Sự ủng hộ của bạn giúp tủ sách có thêm review mới.</p><button class="b p" id="donate">Xem cách ủng hộ</button></div></section>
+<section id="lien-he" class="w"><h2>Liên hệ</h2><p id="mail"></p><div class="row"><button class="b" id="copyMail">Chép email</button><a class="b p" id="mailto">Gửi thư</a></div></section>
+</main>
+<main id="khoa-hoc" class="w" hidden><section><a href="#home">← Về tủ sách</a><h1>Khóa học đọc sâu</h1><p>Trang mẫu: thay bằng khóa học hoặc tài liệu của bạn.</p><div class="cards"><div class="card"><h3>1. Chọn sách</h3>Biết mình cần gì trước khi đọc.</div><div class="card"><h3>2. Ghi chú</h3>Giữ lại ý chính bằng lời của mình.</div><div class="card"><h3>3. Áp dụng</h3>Biến một ý thành một việc làm nhỏ.</div></div><p><a class="b p" href="#lien-he">Đăng ký quan tâm</a></p></section></main>
+<main id="hop-tac" class="w" hidden><section><a href="#home">← Về tủ sách</a><h1>Hợp tác cùng tủ sách</h1><p>Trang mẫu dành cho giới thiệu dự án, đối tác hoặc liên kết tiếp thị.</p><div class="cards"><div class="card"><h3>Gửi sách review</h3>Dành cho tác giả và nhà xuất bản.</div><div class="card"><h3>Tổ chức sự kiện đọc</h3>Câu lạc bộ, trường học, quán cà phê.</div></div><p><a class="b p" href="#lien-he">Liên hệ hợp tác</a></p></section></main>
+<footer><div class="w">© <span class="site">Góc Sách Nhỏ</span> · Dữ liệu trên trang là dữ liệu mẫu.</div></footer>
+<a class="b" id="top" href="#home" aria-label="Lên đầu trang">↑</a>
+<dialog id="dlg"><button class="b x" id="x" aria-label="Đóng">✕</button><div id="body"></div></dialog><div id="toast" role="status" hidden></div>
+
+<script>
+/* ===== 1. SỬA THÔNG TIN CỦA BẠN TẠI ĐÂY ===== */
+const CAU_HINH={ten:"Góc Sách Nhỏ",email:"email-cua-ban@example.com",
+ qr:"", /* ví dụ "qr.png" */
+ chuyenKhoan:"Ủng hộ tủ sách",maPremium:"DOCTHU",videoMau:"aqz-KE-bpKQ"};
+
+/* ===== 2. THÊM SÁCH: chép một dòng { ... }, rồi sửa =====
+ tt: "co" = đã có review, "sap" = sắp lên sóng, "cho" = sắp có
+ Có thể thêm: youtube:"mã video", audio:"tep.mp3", bia:"anh.jpg", mua:"https://..." */
+const SACH=[
+{ten:"Dế Mèn phiêu lưu ký",tg:"Tô Hoài",tl:"Thiếu nhi",tt:"co",sao:5,mt:"Chú dế trẻ rời tổ, vấp ngã rồi lớn lên qua từng chuyến đi."},
+{ten:"Số đỏ",tg:"Vũ Trọng Phụng",tl:"Văn học Việt",tt:"co",sao:5,mt:"Tiếng cười sắc lạnh về một xã hội chạy theo vẻ hào nhoáng."},
+{ten:"Lão Hạc",tg:"Nam Cao",tl:"Văn học Việt",tt:"co",sao:5,mt:"Lòng tự trọng và tình thương của một người cha nghèo."},
+{ten:"Hoàng tử bé",tg:"Antoine de Saint-Exupéry",tl:"Thiếu nhi",tt:"co",sao:5,mt:"Một cậu bé đi qua các hành tinh và hỏi điều người lớn đã quên."},
+{ten:"Kiêu hãnh và định kiến",tg:"Jane Austen",tl:"Văn học nước ngoài",tt:"co",sao:4,mt:"Hai con người học cách nhìn lại phán xét đầu tiên của mình."},
+{ten:"Nhà giả kim",tg:"Paulo Coelho",tl:"Văn học nước ngoài",tt:"co",sao:4,mt:"Chàng chăn cừu lên đường theo đuổi một giấc mơ."},
+{ten:"Đắc nhân tâm",tg:"Dale Carnegie",tl:"Kỹ năng",tt:"co",sao:4,mt:"Những nguyên tắc giao tiếp bắt đầu từ sự quan tâm thật lòng."},
+{ten:"Tắt đèn",tg:"Ngô Tất Tố",tl:"Văn học Việt",tt:"sap",sao:5,mt:"Chị Dậu xoay xở giữ gia đình trong mùa sưu thuế."},
+{ten:"Đi tìm lẽ sống",tg:"Viktor E. Frankl",tl:"Kỹ năng",tt:"sap",sao:5,mt:"Suy ngẫm về ý nghĩa sống từ trải nghiệm trong trại tập trung."},
+{ten:"Sherlock Holmes",tg:"Arthur Conan Doyle",tl:"Trinh thám",tt:"sap",sao:4,mt:"Quan sát tỉ mỉ và suy luận mở khóa những vụ án lạ."},
+{ten:"Hai vạn dặm dưới biển",tg:"Jules Verne",tl:"Văn học nước ngoài",tt:"cho",sao:4,mt:"Chuyến du hành dưới đại dương cùng thuyền trưởng Nemo."},
+{ten:"Gió đầu mùa",tg:"Thạch Lam",tl:"Văn học Việt",tt:"cho",sao:4,mt:"Những truyện ngắn dịu dàng về tình người."}];
+
+/* ===== 3. PHẦN XỬ LÝ ===== */
+const $=id=>document.getElementById(id),C=CAU_HINH;
+const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fold=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/gi,"d").toLowerCase();
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const colors=["#4d7d5b","#a9513f","#8e5a8a","#496594","#8a6230","#6b4c3b"];
+SACH.forEach((b,i)=>{b.i=i;b.id=fold(b.ten).replace(/[^a-z0-9]+/g,"-");b.c=colors[i%6]});
+const label={co:"Đã có review",sap:"Sắp lên sóng",cho:"Sắp có"};
+const cover=b=>b.bia?`<img class="cv" src="${esc(b.bia)}" alt="Bìa ${esc(b.ten)}">`:`<span class="cv" style="--c:${b.c}"><b>${esc(b.ten)}</b><small>${esc(b.tg)}</small></span>`;
+let timer;function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(timer);timer=setTimeout(()=>t.hidden=true,3000)}
+function copy(s){(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(()=>toast("Đã chép"),()=>toast(s))}
+function modal(h){$("body").innerHTML=h;if(!$("dlg").open)$("dlg").showModal()}
+const genres=[...new Set(SACH.map(b=>b.tl))];
+let genre=get("tl")||"",spine=get("view")==="1";if(!genres.includes(genre))genre="";
+$("fs").value=get("fs")||"";$("sort").value=get("sort")||"new";
+
+function draw(){const q=fold($("q").value.trim()),s=$("sort").value;
+ const r=SACH.filter(b=>(!genre||b.tl===genre)&&(!$("fs").value||b.tt===$("fs").value)&&fold(b.ten+" "+b.tg).includes(q));
+ r.sort((a,b)=>s==="az"?a.ten.localeCompare(b.ten,"vi"):s==="sao"?b.sao-a.sao:b.i-a.i);
+ $("chips").innerHTML=["",...genres].map(g=>`<button class="b" data-g="${esc(g)}" aria-pressed="${g===genre}">${esc(g||"Mọi thể loại")}</button>`).join("");
+ $("count").textContent=r.length+" cuốn";$("view").textContent=spine?"Xem bìa":"Kệ gáy sách";
+ $("shelf").className=spine?"spines":"shelf";
+ $("shelf").innerHTML=r.map(b=>spine?`<button class="sp" style="--c:${b.c}" data-id="${b.id}">${esc(b.ten)}</button>`:`<button class="book" data-id="${b.id}">${cover(b)}<b>${esc(b.ten)}</b><small class="mut">${"★".repeat(b.sao)} · ${label[b.tt]}</small></button>`).join("")||'<p>Không tìm thấy. <a href="#yeu-cau">Yêu cầu review cuốn này</a></p>';
+ put("tl",genre);put("fs",$("fs").value);put("sort",s);put("view",spine?"1":"0")}
+function detail(b){modal(`<div class="md">${cover(b)}<div><h2>${esc(b.ten)}</h2><p class="mut">${esc(b.tg)} · ${esc(b.tl)}</p><p>${"★".repeat(b.sao)} · ${label[b.tt]}</p><p>${esc(b.mt)}</p><div class="row">${b.tt==="co"?`<button class="b p" data-play="${b.id}">▶ Xem review</button>`:""}<button class="b" data-buy="${b.id}">Mua sách</button><button class="b" data-share="${b.id}">Chép link</button></div></div></div>`)}
+
+/* Trình phát */
+const all=SACH.filter(b=>b.tt==="co").reverse();let Q=all,cur=0,mode="video",played=0,ad=false,yt,auto=true,premium=get("premium")===C.maPremium;
+/* âm thanh mẫu: đoạn nhạc ngắn tạo ngay trong trình duyệt */
+function tone(n){const r=8000,len=r*6,d=new DataView(new ArrayBuffer(44+len*2)),w=(o,s)=>[...s].forEach((c,i)=>d.setUint8(o+i,c.charCodeAt(0)));
+ w(0,"RIFF");d.setUint32(4,36+len*2,true);w(8,"WAVEfmt ");d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,r,true);d.setUint32(28,r*2,true);d.setUint16(32,2,true);d.setUint16(34,16,true);w(36,"data");d.setUint32(40,len*2,true);
+ const notes=[262,330,392,523,440,349];for(let i=0;i<len;i++){const f=notes[(n+Math.floor(i/4000))%6];d.setInt16(44+i*2,Math.sin(2*Math.PI*f*i/r)*5000*(1-i%4000/4000),true)}
+ return URL.createObjectURL(new Blob([d],{type:"audio/wav"}))}
+function stop(){$("au").pause();if(yt){yt.destroy();yt=null}}
+function show(start){stop();ad=false;const b=Q[cur],au=$("au");au.hidden=mode!=="audio"||!b;
+ $("list").innerHTML=Q.map((x,i)=>`<li><button data-i="${i}" aria-pressed="${i===cur}">${i+1}. <b>${esc(x.ten)}</b> · ${esc(x.tg)}</button></li>`).join("");
+ if(!b){$("now").textContent="Chưa có review";$("screen").innerHTML="";return}
+ $("now").textContent=b.ten;
+ if(mode==="audio"){$("screen").innerHTML=cover(b)+"<p>"+(b.audio?"":"Âm thanh mẫu")+"</p>";au.src=b.audio||tone(b.i);if(start)au.play().catch(()=>toast("Bấm ▶ để nghe"));
+  if("mediaSession" in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:b.ten,artist:b.tg})}
+ else if(start)video(b);else{$("screen").innerHTML=cover(b)+'<button class="b p" id="go">▶ Phát video mẫu</button>';$("go").onclick=()=>video(b)}}
+function video(b){stop();const id=b.youtube||C.videoMau;$("screen").innerHTML='<div id="yt"></div>';
+ const make=()=>{if(!$("yt"))return;yt=new YT.Player("yt",{width:"100%",height:"100%",videoId:id,playerVars:{autoplay:1,playsinline:1},events:{onStateChange:e=>{if(e.data===0&&auto)step(1)},onError:()=>toast("Video chưa phát được. Hãy thử lại sau khi đưa web lên mạng.")}})};
+ if(window.YT&&YT.Player)make();else{window.onYouTubeIframeAPIReady=make;if(!$("ytapi")){const s=document.createElement("script");s.id="ytapi";s.src="https://www.youtube.com/iframe_api";s.onerror=()=>{s.remove();$("screen").innerHTML=`<a class="b p" target="_blank" rel="noopener" href="https://youtu.be/${esc(id)}">Mở trên YouTube</a>`};document.head.append(s)}}}
+function step(n){if(!Q.length)return;cur=(cur+n+Q.length)%Q.length;show(true)}
+$("au").onended=()=>{if(ad){ad=false;step(1);return}if(!auto)return;if(++played%3===0&&!premium){ad=true;$("screen").innerHTML='<h3>Quảng cáo mẫu</h3><p>Khám phá khóa học đọc sâu</p><a class="b p" href="#khoa-hoc">Xem ngay</a>';$("au").src=tone(3);$("au").play().catch(()=>{})}else step(1)};
+if("mediaSession" in navigator)try{navigator.mediaSession.setActionHandler("nexttrack",()=>step(1));navigator.mediaSession.setActionHandler("previoustrack",()=>step(-1))}catch(e){}
+function setMode(m){mode=m;$("mv").setAttribute("aria-pressed",m==="video");$("ma").setAttribute("aria-pressed",m==="audio");show(false)}
+function playlist(g){Q=all.filter(b=>!g||b.tl===g);if($("shuf").getAttribute("aria-pressed")==="true")Q=Q.map(b=>[Math.random(),b]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);cur=0}
+function buy(b){if(!b)return;if(/^https:/.test(b.mua||""))window.open(b.mua,"_blank","noopener");else toast("Sách mẫu chưa có link mua. Thêm mua:\"https://...\" vào dữ liệu.")}
+
+/* Nút bấm */
+document.addEventListener("click",e=>{const t=e.target.closest("button,a");if(!t)return;const d=t.dataset,find=id=>SACH.find(b=>b.id===id);
+ if(d.id)detail(find(d.id));if(d.g!==undefined){genre=d.g;draw()}if(d.i){cur=+d.i;show(true)}
+ if(d.play){$("dlg").close();$("pl").value="";playlist("");cur=Q.findIndex(b=>b.id===d.play);location.hash="xem";route();show(true)}
+ if(d.buy)buy(find(d.buy));if(d.share)copy(location.href.split("#")[0]+"#sach-"+d.share);if(d.copy)copy(d.copy);
+ if(t.closest("#menu")||(t.tagName==="A"&&$("dlg").open)){$("menu").classList.remove("on");$("burger").setAttribute("aria-expanded",false);if($("dlg").open)$("dlg").close()}});
+$("burger").onclick=()=>$("burger").setAttribute("aria-expanded",$("menu").classList.toggle("on"));
+$("closePromo").onclick=()=>$("promo").hidden=true;$("x").onclick=()=>$("dlg").close();
+$("rand").onclick=()=>detail(SACH[Math.random()*SACH.length|0]);
+$("q").oninput=$("fs").onchange=$("sort").onchange=draw;$("view").onclick=()=>{spine=!spine;draw()};
+$("mv").onclick=()=>setMode("video");$("ma").onclick=()=>setMode("audio");$("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);$("buy").onclick=()=>buy(Q[cur]);
+$("shuf").onclick=$("auto").onclick=e=>{const b=e.currentTarget,on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);if(b.id==="auto")auto=on;else{playlist($("pl").value);show(false)}};
+$("pl").onchange=e=>{playlist(e.target.value);show(false)};
+$("prem").onclick=()=>{modal(`<h2>⭐ Premium</h2><p>Tắt quảng cáo trong chế độ nghe. Mã dùng thử: <b>${esc(C.maPremium)}</b></p><form id="pf"><input id="code" required aria-label="Mã Premium" placeholder="Nhập mã"><button class="b p">Kích hoạt</button></form>`);$("pf").onsubmit=e=>{e.preventDefault();const v=$("code").value.trim().toUpperCase();if(v===C.maPremium){premium=true;put("premium",v);$("dlg").close();toast("Đã bật Premium")}else toast("Mã chưa đúng")}};
+$("donate").onclick=()=>modal(`<h2>Cảm ơn bạn ❤</h2>${C.qr?`<img src="${esc(C.qr)}" alt="Mã QR ủng hộ" style="max-width:100%">`:"<p>Chủ trang chưa thêm mã QR.</p>"}<p>Nội dung chuyển khoản: <b>${esc(C.chuyenKhoan)}</b></p><button class="b" data-copy="${esc(C.chuyenKhoan)}">Chép nội dung</button>`);
+$("req").onsubmit=e=>{e.preventDefault();const f=e.target.elements;location.href=`mailto:${C.email}?subject=${encodeURIComponent("Yêu cầu sách: "+f.book.value)}&body=${encodeURIComponent(f.note.value+"\n"+f.who.value)}`;toast("Đang mở ứng dụng thư. Bạn bấm Gửi trong đó nhé.")};
+$("copyMail").onclick=()=>copy(C.email);$("mail").textContent=C.email;$("mailto").href="mailto:"+C.email;
+
+/* Chuyển trang và link riêng từng cuốn */
+function route(){const h=location.hash.slice(1),page=["khoa-hoc","hop-tac"].includes(h)?h:"home";
+ if(page!=="home")stop();
+ ["home","khoa-hoc","hop-tac"].forEach(p=>$(p).hidden=p!==page);
+ if(h.startsWith("sach-")){const b=SACH.find(x=>x.id===h.slice(5));if(b)detail(b)}else if(h)($(h)||document.body).scrollIntoView()}
+onhashchange=route;$("dlg").onclose=()=>{if(location.hash.startsWith("#sach-"))history.replaceState(null,"",location.pathname)};
+document.querySelectorAll(".site").forEach(x=>x.textContent=C.ten);
+$("stats").innerHTML=Object.keys(label).map(k=>`<div><b>${SACH.filter(b=>b.tt===k).length}</b>${label[k]}</div>`).join("");
+$("soon").innerHTML=SACH.filter(b=>b.tt==="sap").map(b=>`<button class="card b" data-id="${b.id}"><h3>${esc(b.ten)}</h3>${esc(b.tg)}</button>`).join("");
+$("pl").innerHTML='<option value="">Tất cả review</option>'+genres.map(g=>`<option>${esc(g)}</option>`).join("");
+draw();show(false);route();
+</script></body></html>
